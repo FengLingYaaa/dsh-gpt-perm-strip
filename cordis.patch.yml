@@ -1,0 +1,13 @@
+# dsh-gpt-perm-strip — GPT 工具调用里多余的 sandbox_permissions 剥离。
+#
+# 安装：
+#   dsh plugin --profile <name> add /path/to/dsh-gpt-perm-strip
+#
+# 只对 GPT 系列模型生效。真正需要升权（请求模式严格宽于当前会话）的调用会原样保留。
+- insert:
+    - id: gpt-perm-strip
+      name: dsh-gpt-perm-strip
+      config:
+        includeOpenAiReasoning: true
+        injectPrompt: true
+        logStrips: true
