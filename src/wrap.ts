@@ -91,7 +91,9 @@ export function wrapVisibleTools(tools: ToolRuntimeLike, stripper: Stripper): nu
 export function installRegisterWrapper(tools: ToolRuntimeLike, stripper: Stripper): () => void {
   const original = tools.register
   if (typeof original !== 'function') return () => {}
-  tools.register = (definition: ToolLike) => original.call(tools, wrapToolDefinition(definition, stripper) ?? definition)
+  tools.register = function (this: ToolRuntimeLike, definition: ToolLike) {
+    return original.call(this, wrapToolDefinition(definition, stripper) ?? definition)
+  }
   return () => {
     tools.register = original
   }
