@@ -75,7 +75,7 @@ export function installRegisterWrapper(tools, stripper) {
     const original = tools.register;
     if (typeof original !== 'function')
         return () => { };
-    tools.register = (definition) => original.call(tools, wrapToolDefinition(definition, stripper) ?? definition);
+    tools.register = function (definition) { return original.call(this, wrapToolDefinition(definition, stripper) ?? definition); };
     return () => {
         tools.register = original;
     };
